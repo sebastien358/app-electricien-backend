@@ -6,6 +6,7 @@ use App\Repository\TestimonialRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: TestimonialRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -14,24 +15,31 @@ class Testimonial
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(["testimonials"])]
     private ?int $id = null;
 
     #[ORM\Column(type: 'integer')]
+    #[Groups(["testimonials"])]
     private ?int $rating = null;
 
     #[ORM\Column(type: 'string', length: 50)]
+    #[Groups(["testimonials"])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'string', length: 40)]
+    #[Groups(["testimonials"])]
     private ?string $workType = null;
 
     #[ORM\Column(type: 'string', length: 220)]
+    #[Groups(["testimonials"])]
     private ?string $testimonial = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
+    #[Groups(["testimonials"])]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\OneToMany(targetEntity: Picture::class, mappedBy: 'testimonial', cascade: ['persist'], orphanRemoval: true)]
+    #[Groups(["testimonials"])]
     private Collection $pictures;
 
     public function __construct()
