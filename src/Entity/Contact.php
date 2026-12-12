@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\ContactRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\HasLifecycleCallbacks;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ContactRepository::class)]
 #[HasLifecycleCallbacks]
@@ -13,27 +14,39 @@ class Contact
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['contacts'])]
     private ?int $id = null;
 
     #[ORM\Column(type: 'string', length: 50)]
+    #[Groups(['contacts'])]
     private ?string $name = null;
 
     #[ORM\Column(type: 'string', length: 20)]
+    #[Groups(['contacts'])]
     private ?string $phone = null;
 
     #[ORM\Column(type: 'string', length: 255)]
+    #[Groups(['contacts'])]
     private ?string $email = null;
 
     #[ORM\Column(type: 'string', length: 50)]
+    #[Groups(['contacts'])]
     private ?string $projectType = null;
 
     #[ORM\Column(type: 'text')]
+    #[Groups(['contacts'])]
     private ?string $message = null;
 
     #[ORM\Column(type: 'boolean')]
+    #[Groups(['contacts'])]
     private ?bool $consent = null;
 
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    #[Groups(['contacts'])]
+    private ?bool $isRead = false;
+
     #[ORM\Column(type: 'datetime_immutable')]
+    #[Groups(['contacts'])]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\PrePersist]
@@ -115,6 +128,18 @@ class Contact
     public function setConsent(bool $consent): self
     {
         $this->consent = $consent;
+
+        return $this;
+    }
+
+    public function getIsRead(): ?bool
+    {
+        return $this->isRead;
+    }
+
+    public function setIsRead(bool $isRead): self
+    {
+        $this->isRead = $isRead;
 
         return $this;
     }

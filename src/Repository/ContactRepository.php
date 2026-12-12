@@ -16,6 +16,34 @@ class ContactRepository extends ServiceEntityRepository
         parent::__construct($registry, Contact::class);
     }
 
+    public function findAllContacts(int $current, int $limit)
+    {
+        return $this->createQueryBuilder('c')
+            ->setFirstResult(($current - 1) * $limit)
+            ->setMaxResults($limit)
+            //->orderBy('c.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function countContacts()
+    {
+        return $this->createQueryBuilder('c')
+            ->select('count(c.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countNotSeen()
+    {
+        return $this->createQueryBuilder('c')
+            ->where('c.isRead = :isRead')
+            ->setParameter('isRead', false)
+            ->select('count(c.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
 //    /**
 //     * @return Contact[] Returns an array of Contact objects
 //     */
