@@ -19,8 +19,20 @@ class TestimonialRepository extends ServiceEntityRepository
     public function findAllTestimonials(int $current, int $limit)
     {
         return $this->createQueryBuilder('t')
+            ->where('t.isPublished = :isPublished')
+            ->setParameter('isPublished', true)
             ->orderBy('t.createdAt', 'DESC')
-            ->setFirstResult(($current -1) * $limit)
+            ->setFirstResult(($current - 1) * $limit)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findAllTestimonialsAdmin($current, $limit)
+    {
+        return $this->createQueryBuilder('t')
+            ->orderBy('t.createdAt', 'DESC')
+            ->setFirstResult(($current - 1) * $limit)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
@@ -30,6 +42,16 @@ class TestimonialRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('t')
             ->select('COUNT(t.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countTestimonialNotSeen()
+    {
+        return $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->where('t.isPublished = :isPublished')
+            ->setParameter('isPublished', false)
             ->getQuery()
             ->getSingleScalarResult();
     }

@@ -38,6 +38,14 @@ class Testimonial
     #[Groups(["testimonials"])]
     private ?\DateTimeImmutable $createdAt = null;
 
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    #[Groups(["testimonials"])]
+    private bool $isRead = false;
+
+    #[ORM\Column(type: 'boolean', options: ['default' => false])]
+    #[Groups(["testimonials"])]
+    private ?bool $isPublished = false;
+
     #[ORM\OneToMany(targetEntity: Picture::class, mappedBy: 'testimonial', cascade: ['persist'], orphanRemoval: true)]
     #[Groups(["testimonials"])]
     private Collection $pictures;
@@ -106,6 +114,26 @@ class Testimonial
     public function setCreatedAt(?\DateTimeImmutable $createdAt): void
     {
         $this->createdAt = $createdAt;
+    }
+
+    public function getIsRead(): ?bool
+    {
+        return $this->isRead;
+    }
+
+    public function setIsRead(?bool $isRead): void
+    {
+        $this->isRead = $isRead;
+    }
+
+    public function getIsPublished(): ?bool
+    {
+        return $this->isPublished;
+    }
+
+    public function setIsPublished(?bool $isPublished): void
+    {
+        $this->isPublished = $isPublished;
     }
 
     public function getPictures(): Collection
