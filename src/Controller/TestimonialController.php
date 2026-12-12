@@ -54,7 +54,7 @@ class TestimonialController extends AbstractController
         } catch (\Throwable $e) {
             $this->logger->error('error de la récupération des témoignages', [$e->getMessage()]);
             return $this->json(['error' => $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
-;        }
+        }
     }
 
     #[Route('/testimonials/add', methods: ['POST'])]

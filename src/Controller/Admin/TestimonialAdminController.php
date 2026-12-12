@@ -57,6 +57,33 @@ class TestimonialAdminController extends AbstractController
         }
     }
 
+    #[Route('/testimonials/{id}/is-read', methods: ['PATCH'])]
+    public function isRead(int $id): Response
+    {
+        try {
+            $user = $this->getUser();
+            if (!$user) {
+                return $this->json(['error' => 'User not found'], Response::HTTP_UNAUTHORIZED);
+            }
+
+            $testimonial = $this->testimonialRepository->find($id);
+            if (!$testimonial) {
+                return $this->json(['error' => 'Testimonial not found'], Response::HTTP_NOT_FOUND);
+            }
+
+            $testimonial->setIsRead(true);
+            $this->entityManager->flush();
+
+            return $this->json([
+                'isRead' => $testimonial->getIsRead()
+            ], Response::HTTP_OK);
+
+        } catch (\Throwable $e) {
+            $this->logger->error('`Erreur de la gestion d\'affichage d\'un témoignage', [$e->getMessage()]);
+            return $this->json(['error' => $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     #[Route('/testimonials/{id}/toggle', methods: ['PATCH'])]
     public function toggle(int $id): Response
     {
