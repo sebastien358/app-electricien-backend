@@ -8,6 +8,8 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     directory_image: "%kernel.project_dir%/public/images"
+    email_from: 'sebastienpetit27330@gmail.com'
+    frontend_url: '%env(FRONTEND_URL)%'
 
 services:
     # default configuration for services in *this* file
@@ -23,6 +25,10 @@ services:
     App\Services\UploadFileService:
         arguments:
             $directoryImage: '%directory_image%'
+
+    App\Services\MailerService:
+        arguments:
+            $emailFrom: '%email_from%'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

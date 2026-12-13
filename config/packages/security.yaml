@@ -35,6 +35,8 @@ security:
     access_control:
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/user/existing, roles: PUBLIC_ACCESS }
+        - { path: ^/api/user/reset-forgot, roles: PUBLIC_ACCESS }
+        - { path: ^/api/user/reset-password, roles: PUBLIC_ACCESS }
         - { path: ^/api/admin, roles: ROLE_ADMIN }
         - { path: ^/api/user, roles: ROLE_USER }
 
