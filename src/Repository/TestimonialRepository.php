@@ -16,6 +16,17 @@ class TestimonialRepository extends ServiceEntityRepository
         parent::__construct($registry, Testimonial::class);
     }
 
+    public function findAllTestimonialsHero()
+    {
+        return $this->createQueryBuilder('t')
+            ->where('t.isPublished = :isPublished')
+            ->setParameter('isPublished', true)
+            ->orderBy('t.createdAt', 'DESC')
+            ->setMaxResults(5)
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findAllTestimonials(int $current, int $limit)
     {
         return $this->createQueryBuilder('t')
@@ -32,6 +43,17 @@ class TestimonialRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('t')
             ->select('COUNT(t.id)')
+            ->where('t.isPublished = :isPublished')
+            ->setParameter('isPublished', true)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+
+    public function averageRating()
+    {
+        return $this->createQueryBuilder('t')
+            ->select('AVG(t.rating)')
             ->where('t.isPublished = :isPublished')
             ->setParameter('isPublished', true)
             ->getQuery()

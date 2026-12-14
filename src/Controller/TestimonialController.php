@@ -33,6 +33,23 @@ class TestimonialController extends AbstractController
         $this->testimonialRepository = $testimonialRepository;
     }
 
+    #[Route('/testimonials/hero', methods: ['GET'])]
+    public function hero(Request $request): Response
+    {
+        try {
+            $testimonials = $this->testimonialRepository->findAllTestimonialsHero();
+            $dataTestimonials = $this->testimonialService->testimonialDisplay($request, $testimonials);
+
+            return $this->json([
+                'testimonials' => $dataTestimonials
+            ], Response::HTTP_OK);
+
+        } catch (\Throwable $e) {
+            $this->logger->error('error de la récupération des témoignages', [$e->getMessage()]);
+            return $this->json(['error' => $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     #[Route('/testimonials', methods: ['GET'])]
     public function list(#[MapQueryParameter] int $current, #[MapQueryParameter] int $limit, Request $request): Response
     {
@@ -44,10 +61,12 @@ class TestimonialController extends AbstractController
             $dataTestimonials = $this->testimonialService->testimonialDisplay($request, $testimonials);
 
             $countTestimonials = $this->testimonialRepository->countTestimonials();
+            $averageRating = $this->testimonialRepository->averageRating();
 
             return $this->json([
                 'testimonials' => $dataTestimonials,
                 'countTestimonials' => (int) $countTestimonials,
+                'averageRating' => round((float) $averageRating, 1),
                 'pages' => (int) ceil($countTestimonials / $limit)
             ], Response::HTTP_OK);
 
